@@ -2,6 +2,7 @@ import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     id("java") // Java support
@@ -17,7 +18,11 @@ version = providers.gradleProperty("pluginVersion").get()
 
 // Set the JVM language level used to build the project.
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
+    compilerOptions {
+        // IntelliJ IDEA 2026.2 bundles Kotlin stdlib 2.4.
+        apiVersion = KotlinVersion.KOTLIN_2_4
+    }
 }
 
 // Configure project's dependencies
@@ -42,7 +47,7 @@ dependencies {
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
-        create(providers.gradleProperty("platformType"), providers.gradleProperty("platformVersion"))
+        intellijIdea(providers.gradleProperty("platformVersion"))
 
         // Plugin Dependencies. Uses `platformBundledPlugins` property from the gradle.properties file for bundled IntelliJ Platform plugins.
         bundledPlugins(providers.gradleProperty("platformBundledPlugins").map { it.split(',') })
@@ -116,10 +121,6 @@ kover {
 }
 
 tasks {
-    wrapper {
-        gradleVersion = providers.gradleProperty("gradleVersion").get()
-    }
-
     publishPlugin {
         dependsOn(patchChangelog)
     }
@@ -144,7 +145,7 @@ intellijPlatformTesting {
             }
         }
         create("runIntelliJLatestEAP") {
-            type = IntelliJPlatformType.IntellijIdeaCommunity
+            type = IntelliJPlatformType.IntellijIdea
             useInstaller = false
             val versionProvider = providers.gradleProperty("runPlatformLatestVersion").orElse("LATEST-EAP-SNAPSHOT")
             version = versionProvider
