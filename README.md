@@ -36,7 +36,7 @@
 
 
 ---
-Plugin based on the [IntelliJ Platform Plugin Template][template]. Current template version base: `2.6.0`
+Plugin based on the [IntelliJ Platform Plugin Template][template] 2.7.0. The minimum supported IntelliJ Platform version is 2026.2 (build 262). The build uses a Java 25 toolchain.
 
-[template]: https://github.com/JetBrains/intellij-platform-plugin-template
+[template]: https://github.com/JetBrains/intellij-platform-plugin-template/releases/tag/2.7.0
 [docs:plugin-description]: https://plugins.jetbrains.com/docs/intellij/plugin-user-experience.html#plugin-description-and-presentation

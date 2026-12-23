@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Sync build and CI scaffolding with IntelliJ Platform Plugin Template `2.7.0`.
+- Use Kotlin `2.4.21` with Gradle `9.7.0`.
+- Raise the minimum supported IntelliJ Platform version to `2026.2` and build against IntelliJ IDEA `2026.2.7` with Java 25.
+
 ## [0.2.5] - 2026-07-19
 
 ### Changed
